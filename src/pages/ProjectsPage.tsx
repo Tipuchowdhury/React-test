@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { DataState } from '@/components/ui/DataState';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useProjects } from '@/hooks/useProjects';
