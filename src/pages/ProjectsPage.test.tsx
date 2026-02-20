@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import * as projectsApi from '@/api/projects';
+import { AppStateProvider } from '@/state/AppStateContext';
 
 vi.mock('@/api/projects');
 
@@ -13,7 +14,9 @@ describe('ProjectsPage', () => {
 
     render(
       <MemoryRouter>
-        <ProjectsPage />
+        <AppStateProvider>
+          <ProjectsPage />
+        </AppStateProvider>
       </MemoryRouter>
     );
 

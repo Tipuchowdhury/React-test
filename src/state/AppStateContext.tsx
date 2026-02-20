@@ -1,10 +1,23 @@
-import { createContext, Dispatch, PropsWithChildren, useContext, useMemo, useReducer } from "react";
+import { createContext, Dispatch, PropsWithChildren, useContext, useMemo, useReducer } from 'react';
+import type { Project } from '@/api/projects';
 
 type AppState = {
   sidebarOpen: boolean;
+  projects: Project[];
 };
 
-type AppAction = { type: "toggle_sidebar" } | { type: "set_sidebar"; payload: boolean };
+type ToggleSidebarAction = { type: 'toggle_sidebar' };
+type SetProjectsAction = { type: 'set_projects'; payload: Project[] };
+type UpdateProjectStatusAction = {
+  type: 'update_project_status';
+  payload: { id: string; status: Project['status'] };
+};
+
+type AppAction =
+  | ToggleSidebarAction
+  | SetProjectsAction
+  | UpdateProjectStatusAction
+  | { type: 'set_sidebar'; payload: boolean };
 
 type AppStateContextValue = {
   state: AppState;
@@ -12,15 +25,25 @@ type AppStateContextValue = {
 };
 
 const initialState: AppState = {
-  sidebarOpen: true
+  sidebarOpen: true,
+  projects: []
 };
 
 function appStateReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
-    case "toggle_sidebar":
+    case 'toggle_sidebar':
       return { ...state, sidebarOpen: !state.sidebarOpen };
-    case "set_sidebar":
+    case 'set_sidebar':
       return { ...state, sidebarOpen: action.payload };
+    case 'set_projects':
+      return { ...state, projects: action.payload };
+    case 'update_project_status':
+      return {
+        ...state,
+        projects: state.projects.map((p) =>
+          p.id === action.payload.id ? { ...p, status: action.payload.status } : p
+        )
+      };
     default:
       return state;
   }
@@ -37,8 +60,9 @@ export function AppStateProvider({ children }: PropsWithChildren) {
 
 export function useAppState(): AppStateContextValue {
   const context = useContext(AppStateContext);
+  // console.log(context);
   if (!context) {
-    throw new Error("useAppState must be used within AppStateProvider");
+    throw new Error('useAppState must be used within AppStateProvider');
   }
   return context;
 }
