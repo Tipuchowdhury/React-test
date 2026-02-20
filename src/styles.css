@@ -1,5 +1,11 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
   color: #0f172a;
   background: #f8fafc;
   line-height: 1.4;
@@ -116,6 +122,70 @@ body {
   border-radius: 8px;
   background: #ffffff;
   padding: 12px;
+}
+
+/* Card Component */
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.card-title {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* StatusBadge Component */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-draft {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* DataState Component */
+.data-state-loading,
+.data-state-error,
+.data-state-empty {
+  text-align: center;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.data-state-loading {
+  color: #64748b;
+}
+
+.data-state-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.data-state-empty {
+  color: #94a3b8;
 }
 
 @media (max-width: 768px) {
